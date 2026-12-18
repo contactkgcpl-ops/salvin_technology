@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #060a13;
+  --foreground: #f8fafc;
+  --font-display-stack: "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", system-ui, -apple-system, sans-serif;
+  --font-sans-stack: "Segoe UI Variable Text", "Segoe UI", "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --font-mono-stack: "Cascadia Code", "Cascadia Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display-stack);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #060a13;
+  color: #f8fafc;
+  font-family: var(--font-sans-stack);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display-stack);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono-stack);
+}
+
+/* Precision engineering grid overlay */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Smooth initial page load reveal */
+@keyframes pageInitialReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-initial-load {
+  animation: pageInitialReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth React View Transitions on route interchange */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes pageTransitionFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageTransitionSlideUp {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageTransitionSlideDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+::view-transition-old(.page-exit) {
+  animation:
+    160ms cubic-bezier(0.4, 0, 1, 1) both pageTransitionFade reverse,
+    180ms cubic-bezier(0.4, 0, 1, 1) both pageTransitionSlideDown;
+}
+
+::view-transition-new(.page-enter) {
+  animation:
+    260ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both pageTransitionFade,
+    320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both pageTransitionSlideUp;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-initial-load {
+    animation: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
