@@ -15,7 +15,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#060A13] text-slate-100">
+      <body className="min-h-full flex flex-col bg-white text-[#133C55] selection:bg-[#59A5D8]/30 selection:text-[#133C55]">
         <Script id="scroll-restoration-manual" strategy="beforeInteractive">
           {`try {
             if ("scrollRestoration" in window.history) {

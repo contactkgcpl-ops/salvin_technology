@@ -8,11 +8,44 @@ export const COMPANY_INFO = {
     "Salvin Intelligence Technologies is an industrial technology company focused on developing and implementing intelligent solutions for modern manufacturing industries. Our expertise combines industrial software, hardware engineering, IoT connectivity and advanced automation technologies to help businesses improve operational efficiency, control manufacturing costs, optimize resources and build smarter production environments.",
   heroBelief:
     "We believe the future of manufacturing belongs to industries that can measure, monitor, analyse and intelligently control every operation.",
-  email: "info@salvintechnologies.com",
-  salesEmail: "solutions@salvintechnologies.com",
-  phone: "+91 98250 00000",
-  location: "Gujarat Industrial Technology Corridor, India",
+  email: "info.salvinindustries@gmail.com",
+  emailHref: "mailto:info.salvinindustries@gmail.com",
+  phone: "+91 90239 79663",
+  phoneRaw: "9023979663",
+  telHref: "tel:+919023979663",
+  whatsappHref: "https://wa.me/919023979663",
+  location:
+    "1202 Western EDGE II (Commercial), Off W.E.Highway, Borivali (East), Mumbai, Maharashtra, 400066",
+  mapsHref:
+    "https://www.google.com/maps/search/?api=1&query=1202+Western+EDGE+II+(Commercial),+Off+W.E.Highway,+Borivali+(East),+Mumbai,+Maharashtra,+400066",
+  linkedinHref: "https://www.linkedin.com/company/hike-food-beverages-consultant/",
+  linkedinDisplay: "linkedin.com/company/hike-food-beverages-consultant",
 };
+
+export function buildEnquiryWhatsAppUrl({
+  source,
+  name,
+  company,
+  email,
+  phone,
+  interest,
+  industry,
+  notes,
+}) {
+  const lines = [
+    "*New Business Enquiry — Salvin Intelligence Technologies*",
+    source ? `*Enquiry Type:* ${source}` : null,
+    `*Full Name:* ${name?.trim() || "Not provided"}`,
+    `*Company / Plant:* ${company?.trim() || "Not provided"}`,
+    `*Work Email:* ${email?.trim() || "Not provided"}`,
+    `*Phone / WhatsApp:* ${phone?.trim() || "Not provided"}`,
+    `*Area of Interest:* ${interest?.trim() || "General Consultation"}`,
+    `*Industry Sector:* ${industry?.trim() || "Manufacturing"}`,
+    `*Project Details:* ${notes?.trim() || "Please connect to discuss requirements."}`,
+  ].filter(Boolean);
+
+  return `${COMPANY_INFO.whatsappHref}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 export const NAV_ITEMS = [
   {
@@ -792,14 +825,54 @@ export const PRODUCTS_VS_SERVICES = [
   { product: "Automation Systems", service: "Automation Projects" },
 ];
 
-export const FOOTER_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Industrial Intelligence CRM", href: "/products#software" },
-  { label: "32 Audit Modules", href: "/#audit-modules" },
-  { label: "Industrial Hardware", href: "/products#hardware" },
-  { label: "Industrial IoT", href: "/services#iot" },
-  { label: "Automation 4.0 & 5.0", href: "/solutions" },
-  { label: "Industry Solutions", href: "/industries" },
-  { label: "Contact Us", href: "/contact" },
+export const FOOTER_LINKS = {
+  company: [
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
+  ],
+  offerings: [
+    { label: "Products", href: "/products" },
+    { label: "Services", href: "/services" },
+    { label: "Solutions", href: "/solutions" },
+    { label: "Industries", href: "/industries" },
+  ],
+};
+
+export const HOME_FAQS = [
+  {
+    question: "What does Salvin Intelligence Technologies offer under one roof?",
+    answer:
+      "Salvin unites three core capabilities—Industrial Software (including our 32 Industrial Audit Modules CRM and Cost Control CRM), Industrial Hardware & Electronics (both Salvin-manufactured devices and authorized OEM PLCs, HMIs, and sensors), and Turnkey Engineering Services covering IoT connectivity, control panels, and Automation 4.0 & 5.0.",
+  },
+  {
+    question: "What are the 32 Industrial Audit Modules and how do they help a factory?",
+    answer:
+      "Our 32 Industrial Audit Modules bring production output, yield, product costing, inventory, supply chain, quality compliance, machinery maintenance, energy & utilities, and executive KPIs into a single digital ecosystem—helping teams pinpoint operational gaps, control unit costs, and run structured self-audits.",
+  },
+  {
+    question: "Does Salvin manufacture its own hardware or supply partner OEM brands?",
+    answer:
+      "We clearly separate both models: Salvin designs and manufactures Smart Industrial Displays, IoT Gateways, Temperature & Process Controllers, Electronic Control Modules, Data Acquisition Devices, and Electrical & Automation Control Panels under the Salvin brand, while also serving as an authorized distributor for global OEM PLC Controllers, HMI Touch Panels, Industrial Sensors, and Industrial Communication Devices.",
+  },
+  {
+    question: "What is the difference between your Automation 4.0 and Automation 5.0 solutions?",
+    answer:
+      "Automation 4.0 connects shop-floor PLCs, SCADA, smart sensors, and IoT telemetry for real-time machine monitoring and digital factory visibility. Automation 5.0 builds on that foundation with human-centric collaborative robotics, adaptive workflows, and AI-assisted analytics.",
+  },
+  {
+    question: "Can you integrate with existing legacy machinery, PLCs, or ERP systems?",
+    answer:
+      "Yes. Our engineering team executes existing machinery automation retrofits, multi-brand PLC/HMI/SCADA integration, industrial IoT machine connectivity, and custom API or ERP connectors so you can modernize production lines without replacing healthy mechanical assets.",
+  },
+  {
+    question: "Which manufacturing industries do you support?",
+    answer:
+      "We deliver tailored software, hardware, and automation solutions for Food & Beverage, Pharmaceutical, Chemical, FMCG & Packaging, Precision Engineering, and Energy & Utilities operations.",
+  },
+  {
+    question: "How do we schedule a live demo or plant audit?",
+    answer:
+      "Click 'Request a Demo / Get a Quote' anywhere on the site or visit our Contact page to share your plant setup and target KPIs. Our industrial solutions team responds within 1 business day to arrange a live walkthrough or plant discovery call.",
+  },
 ];

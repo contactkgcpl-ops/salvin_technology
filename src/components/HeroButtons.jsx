@@ -16,9 +16,9 @@ export function HeroActionButtons({ centered = false, className = "" }) {
     >
       <Link
         href="/solutions#audit-modules"
-        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 hover:from-cyan-400 hover:to-blue-500 transition"
+        className="inline-flex items-center gap-2 rounded-xl bg-[#133C55] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#133C55]/20 hover:bg-[#386FA4] transition"
       >
-        <Sparkles className="h-4 w-4" />
+        <Sparkles className="h-4 w-4 text-[#59A5D8]" />
         Explore 32 Audit Modules
         <ArrowRight className="h-4 w-4" />
       </Link>
@@ -29,7 +29,7 @@ export function HeroActionButtons({ centered = false, className = "" }) {
             interest: "Full Salvin Industrial Technology Consultation",
           })
         }
-        className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-white hover:border-cyan-400/70 hover:bg-slate-800 transition cursor-pointer"
+        className="inline-flex items-center gap-2 rounded-xl border border-[#386FA4]/35 bg-white px-6 py-3.5 text-sm font-semibold text-[#133C55] shadow-xs hover:border-[#386FA4] hover:bg-[#EAF4FF] transition cursor-pointer"
       >
         Request a Demo / Get a Quote
       </button>
