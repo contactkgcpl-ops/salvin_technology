@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,6 +12,29 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { openModal } = useQuoteModal();
+  const menuRef = useRef(null);
+  const toggleBtnRef = useRef(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    function handleOutsideClick(event) {
+      const target = event.target;
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(target) &&
+        toggleBtnRef.current &&
+        !toggleBtnRef.current.contains(target)
+      ) {
+        setMobileOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+    };
+  }, [mobileOpen]);
 
   return (
     <header
@@ -31,7 +54,7 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Desktop Nav — single-line links with clean hover subtitle popover */}
+        {/* Desktop Nav — single-line links with subtle animated underline */}
         <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
           {NAV_ITEMS.map((item) => {
             const active =
@@ -42,13 +65,21 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-2.5 xl:px-3.5 py-2 text-[13px] font-semibold tracking-wide whitespace-nowrap transition-colors ${
+                className={`group relative px-2.5 xl:px-3.5 py-2 text-[13px] font-semibold tracking-wide whitespace-nowrap transition-colors ${
                   active
-                    ? "bg-[#386FA4]/40 text-[#EAF4FF] border-b-2 border-[#59A5D8] rounded-b-none"
-                    : "text-[#EAF4FF]/80 hover:bg-[#386FA4]/25 hover:text-white"
+                    ? "text-white"
+                    : "text-[#EAF4FF]/80 hover:text-white"
                 }`}
               >
                 <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute left-2.5 right-2.5 xl:left-3.5 xl:right-3.5 bottom-1 h-[2px] rounded-full bg-[#59A5D8] origin-left transition-transform duration-300 ease-out ${
+                    active
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
               </Link>
             );
           })}
@@ -71,9 +102,11 @@ export default function Navbar() {
           </button>
 
           <button
+            ref={toggleBtnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
             className="lg:hidden rounded-lg border border-[#386FA4]/50 bg-[#0E2D40] p-2 text-[#EAF4FF] hover:border-[#59A5D8] hover:text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -83,7 +116,10 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#386FA4]/40 bg-[#0E2D40] px-4 py-4 space-y-2">
+        <div
+          ref={menuRef}
+          className="lg:hidden border-t border-[#386FA4]/40 bg-[#0E2D40] px-4 py-4 space-y-2"
+        >
           {NAV_ITEMS.map((item) => {
             const active =
               item.href === "/"
@@ -94,14 +130,13 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 ${
+                className={`flex items-center rounded-lg px-3.5 py-2.5 ${
                   active
                     ? "bg-[#386FA4]/35 border border-[#59A5D8]/50 text-[#EAF4FF]"
                     : "text-[#EAF4FF]/90 hover:bg-[#386FA4]/20"
                 }`}
               >
                 <span className="text-sm font-semibold">{item.label}</span>
-                <span className="text-xs text-[#59A5D8]">{item.subtitle}</span>
               </Link>
             );
           })}

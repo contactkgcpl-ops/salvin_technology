@@ -135,8 +135,59 @@ body {
     320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both pageTransitionSlideUp;
 }
 
+/* Subtle 3D Hero Stack motion */
+@keyframes hero3DFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes hero3DOrbit {
+  from {
+    transform: translateZ(6px) rotateZ(0deg);
+  }
+  to {
+    transform: translateZ(6px) rotateZ(360deg);
+  }
+}
+
+@keyframes hero3DPulseUp {
+  0% {
+    transform: translateZ(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateZ(208px);
+    opacity: 0;
+  }
+}
+
+.hero-3d-float {
+  animation: hero3DFloat 6.5s ease-in-out infinite;
+}
+
+.hero-3d-orbit {
+  animation: hero3DOrbit 38s linear infinite;
+}
+
+.hero-3d-pulse-dot {
+  animation: hero3DPulseUp 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .page-initial-load {
+  .page-initial-load,
+  .hero-3d-float,
+  .hero-3d-orbit,
+  .hero-3d-pulse-dot {
     animation: none;
   }
 

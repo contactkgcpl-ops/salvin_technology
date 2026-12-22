@@ -85,9 +85,13 @@ export default function Footer() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="text-[#EAF4FF]/80 hover:text-[#59A5D8] transition-colors"
+                      className="group relative inline-block pb-0.5 text-[#EAF4FF]/80 hover:text-white transition-colors"
                     >
                       {item.label}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-[#59A5D8] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
+                      />
                     </Link>
                   </li>
                 ))}
@@ -102,9 +106,13 @@ export default function Footer() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="text-[#EAF4FF]/80 hover:text-[#59A5D8] transition-colors"
+                      className="group relative inline-block pb-0.5 text-[#EAF4FF]/80 hover:text-white transition-colors"
                     >
                       {item.label}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-[#59A5D8] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
+                      />
                     </Link>
                   </li>
                 ))}

@@ -46,7 +46,7 @@ export default function HomeFaqSection() {
               return (
                 <div
                   key={item.question}
-                  className={`rounded-2xl border transition-all ${
+                  className={`rounded-2xl border transition-all duration-300 ease-out ${
                     isOpen
                       ? "border-[#386FA4]/55 bg-[#EAF4FF]/45 shadow-sm shadow-[#133C55]/5"
                       : "border-[#386FA4]/20 bg-[#F7F9FB] hover:border-[#386FA4]/50 hover:bg-white"
@@ -69,38 +69,45 @@ export default function HomeFaqSection() {
                       </span>
                     </div>
                     <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all ${
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
                         isOpen
                           ? "border-[#133C55] bg-[#133C55] text-white"
                           : "border-[#386FA4]/25 bg-white text-[#386FA4]"
                       }`}
                     >
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-200 ${
+                        className={`h-4 w-4 transition-transform duration-300 ease-out ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      className="px-5 pb-5 sm:px-6 sm:pb-6"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex items-start gap-3">
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-start gap-3">
+                            <span className="w-7 shrink-0" aria-hidden="true" />
+                            <p className="text-sm sm:text-base leading-relaxed text-[#133C55]/80">
+                              {item.answer}
+                            </p>
+                          </div>
                           <span className="w-7 shrink-0" aria-hidden="true" />
-                          <p className="text-sm sm:text-base leading-relaxed text-[#133C55]/80">
-                            {item.answer}
-                          </p>
                         </div>
-                        <span className="w-7 shrink-0" aria-hidden="true" />
                       </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
