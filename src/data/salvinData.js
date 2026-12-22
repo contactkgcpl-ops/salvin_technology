@@ -33,15 +33,15 @@ export function buildEnquiryWhatsAppUrl({
   notes,
 }) {
   const lines = [
-    "*New Business Enquiry — Salvin Intelligence Technologies*",
-    source ? `*Enquiry Type:* ${source}` : null,
-    `*Full Name:* ${name?.trim() || "Not provided"}`,
-    `*Company / Plant:* ${company?.trim() || "Not provided"}`,
-    `*Work Email:* ${email?.trim() || "Not provided"}`,
-    `*Phone / WhatsApp:* ${phone?.trim() || "Not provided"}`,
-    `*Area of Interest:* ${interest?.trim() || "General Consultation"}`,
-    `*Industry Sector:* ${industry?.trim() || "Manufacturing"}`,
-    `*Project Details:* ${notes?.trim() || "Please connect to discuss requirements."}`,
+    "New Business Enquiry — Salvin Intelligence Technologies",
+    source ? `Enquiry Type: ${source}` : null,
+    `Full Name: ${name?.trim() || "Not provided"}`,
+    `Company / Plant: ${company?.trim() || "Not provided"}`,
+    `Work Email: ${email?.trim() || "Not provided"}`,
+    `Phone / WhatsApp: ${phone?.trim() || "Not provided"}`,
+    `Area of Interest: ${interest?.trim() || "General Consultation"}`,
+    `Industry Sector: ${industry?.trim() || "Manufacturing"}`,
+    `Project Details: ${notes?.trim() || "Please connect to discuss requirements."}`,
   ].filter(Boolean);
 
   return `${COMPANY_INFO.whatsappHref}?text=${encodeURIComponent(lines.join("\n"))}`;
